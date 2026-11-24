@@ -64,6 +64,28 @@ Trieda MojaApp:
 
 **Prečo `self.vysledok`?** Lebo nápis vyrobíme v `build`, ale meníme ho až vo funkcii `klik`. Keď si ho odložíme do appky (`self.`), vidia ho **obe** funkcie.
 
+Inak povedané: nápis musíme **vytiahnuť do appky** (`self.`), aby sme sa k nemu dostali z oboch funkcií:
+
+```
+MojaApp (appka)
+
+          ┌───────────────────────┐
+          │     self.vysledok     │   ← nápis "odložený" v appke
+          │     (nápis / Label)   │     = spoločná "polica"
+          └───────────────────────┘
+             ▲                 ▲
+      odloží │                 │ prepíše text
+             │                 │
+      ┌──────┴─────┐    ┌──────┴─────┐
+      │  build()   │    │   klik()   │
+      │ vyrobí a   │    │ zmení text │
+      │ odloží ho  │    │ po kliknutí│
+      └────────────┘    └────────────┘
+
+Nápis je v self. → vidia ho OBE funkcie:
+build() ho vyrobí, klik() ho mení.
+```
+
 **Otázka:** Zmeň text tak, aby po kliknutí písalo tvoje meno.
 
 ---

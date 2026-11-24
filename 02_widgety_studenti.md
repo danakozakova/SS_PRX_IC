@@ -4,7 +4,7 @@
 
 Dnes pracujeme stále len s **jedným widgetom v okne**. Ako doň dostať viac vecí naraz, to si necháme na budúcu tému (layouty).
 
-Pracujeme v súbore `app.py`. **Nič nevymazávame** — každú étudu len upravíme kúsok kódu a spustíme znova. Keď niečo nefunguje, prvé, čo spravíš, je **prečítať chybu v termináli**. Nie je to nepriateľ, je to nápoveda.
+Pracujeme v súbore `app.py`. **Nič nevymazávame** — každú etudu len upravíme kúsok kódu a spustíme znova. Keď niečo nefunguje, prvé, čo spravíš, je **prečítať chybu v termináli**. Nie je to nepriateľ, je to nápoveda.
 
 > Spustenie: v termináli VS Code (s aktívnym `.venv`) napíš `python app.py`. Okno zatvoríš krížikom, potom uprav kód a spusti znova.
 
@@ -105,15 +105,7 @@ MojaApp().run()
 
 ---
 
-### Na koniec hodiny — odpovedz si
-
-- Čo je to „vlastnosť" widgetu? Vymenuj aspoň tri.
-- Prečo `color=(255, 0, 0, 1)` nefunguje ako červená? Aký je správny rozsah?
-- Aký je rozdiel medzi `Label`, `Button` a `TextInput`?
-
----
-
-## ⭐ Pre šikovnejších
+## ⭐ Hrajme sa s nastaveniami
 
 Skús objaviť (pokojne aj s pomocou AI alebo dokumentácie — ale musíš vedieť **vysvetliť každý riadok**, čo ti dá):
 
@@ -122,3 +114,12 @@ Skús objaviť (pokojne aj s pomocou AI alebo dokumentácie — ale musíš vedi
 3. **Zarovnanie textu.** Nech je text v `Label` zarovnaný vľavo hore. Budeš potrebovať tri vlastnosti naraz: `halign="left"`, `valign="top"` a `text_size=self.size`. *Otázka: prečo samotné `halign` nestačí?*
 4. **Heslo.** Sprav z `TextInput` políčko na heslo — písmená sa majú skrývať. Nájdi vlastnosť, ktorá to vie (`password=…`).
 5. **Neaktívne tlačidlo.** Nájdi vlastnosť, ktorá tlačidlo „zošedne" a nedá sa naň klikať (`disabled=…`).
+
+## Na koniec hodiny — odpovedz si
+
+- Čo je to „vlastnosť" widgetu? Vymenuj aspoň tri.
+- Prečo `color=(255, 0, 0, 1)` nefunguje ako červená? Aký je správny rozsah?
+- Aký je rozdiel medzi `Label`, `Button` a `TextInput`?
+
+---
+
