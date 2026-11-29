@@ -33,7 +33,7 @@ Trieda MojaApp:
 
 Minule malo počítadlo **jedno** tlačidlo. Dnes mu dáme **dve**: `+1` a `−1`. A pozor na trik — **obe tlačidlá naviažeme na tú istú funkciu** `zmen`. Funkcia sa podľa toho, **ktoré tlačidlo ju zavolalo**, rozhodne, či pripočíta alebo odpočíta.
 
-Tu sa konečne hodí parameter **`instancia`**: je to práve to tlačidlo, čo funkciu zavolalo. Vieme sa ho spýtať na jeho text (`instancia.text`), a tak zistiť, ktoré to bolo.
+Tu sa konečne hodí parameter **`kto_klikol`**: je to práve to tlačidlo, čo funkciu zavolalo. Vieme sa ho spýtať na jeho text (`instancia.text`), a tak zistiť, ktoré to bolo.
 
 Okno poskladáme **vnorene**: hore nápis, pod ním **vodorovný riadok s dvoma tlačidlami** (vnorený `BoxLayout`).
 
