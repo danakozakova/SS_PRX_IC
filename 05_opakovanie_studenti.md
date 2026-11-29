@@ -23,7 +23,7 @@ Trieda MojaApp:
         Zapamätaj si počet klikov (na začiatku nastav počítadlo na ___).
         Vytvor nápis „Klikov: 0" a tlačidlo,
         ktoré pri stlačení zavolá funkciu ___
-    funkcia klik(self, instancia):
+    funkcia klik(self, kto_klikol):
         ___ sa zvýši o 1 a prepíše nápis na aktuálny počet
 ```
 
@@ -33,7 +33,7 @@ Trieda MojaApp:
 
 Minule malo počítadlo **jedno** tlačidlo. Dnes mu dáme **dve**: `+1` a `−1`. A pozor na trik — **obe tlačidlá naviažeme na tú istú funkciu** `zmen`. Funkcia sa podľa toho, **ktoré tlačidlo ju zavolalo**, rozhodne, či pripočíta alebo odpočíta.
 
-Tu sa konečne hodí parameter **`kto_klikol`**: je to práve to tlačidlo, čo funkciu zavolalo. Vieme sa ho spýtať na jeho text (`instancia.text`), a tak zistiť, ktoré to bolo.
+Tu sa konečne hodí parameter **`kto_klikol`**: je to práve to tlačidlo, čo funkciu zavolalo. Vieme sa ho spýtať na jeho text (`kto_klikol.text`), a tak zistiť, ktoré to bolo.
 
 Okno poskladáme **vnorene**: hore nápis, pod ním **vodorovný riadok s dvoma tlačidlami** (vnorený `BoxLayout`).
 
@@ -47,15 +47,15 @@ Trieda PocitadloApp:
                 - tlačidlo „−1"  (naviaž na funkciu zmen)
                 - tlačidlo „+1"  (naviaž na funkciu zmen)
 
-    funkcia zmen(self, instancia):
-        Ak text tlačidla, čo ma zavolalo (instancia.text), je „+1", zvýš počet o 1,
+    funkcia zmen(self, kto_klikol):
+        Ak text tlačidla, čo ma zavolalo (kto_klikol.text), je „+1", zvýš počet o 1,
         inak zníž počet o 1.
         Prepíš nápis na aktuálny počet.
 ```
 
 Dve veci na všimnutie:
 - **Vnorený layout** — vodorovný `BoxLayout` s tlačidlami vložíme do hlavného zvislého. Presne to opakovanie layoutov z témy 03.
-- **`instancia.text`** — takto funkcia zistí, **ktoré** tlačidlo ju spustilo. Jedna funkcia obslúži obe tlačidlá.
+- **`kto_klikol.text`** — takto funkcia zistí, **ktoré** tlačidlo ju spustilo. Jedna funkcia obslúži obe tlačidlá.
 
 **Otázka:** Čo by si zmenil, aby `+1` pripočítalo rovno 10?
 
