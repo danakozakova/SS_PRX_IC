@@ -13,7 +13,7 @@ Pracujeme v `app.py`. Keď niečo nefunguje, prvé je **prečítať chybu v term
 1. Čo robí `tlacidlo.bind(on_press=self.klik)`? A prečo píšeme `self.klik` **bez zátvoriek**?
 2. Prečo nápis/políčko **odkladáme do appky** cez `self.`? Čo by sa stalo bez `self.`?
 3. Čo je „**stav appky**"? Uveď príklad.
-4. V hlavičke `def klik(self, instancia):` — čo je `instancia`? (Dnes ju konečne **využijeme**!)
+4. V hlavičke `def klik(self, kto_klikol):` — čo je `kto_klikol`? (Dnes ju konečne **využijeme**!)
 
 **Mini-cvičenie (doplň medzery):** počítadlo klikov z minula.
 
