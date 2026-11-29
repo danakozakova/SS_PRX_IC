@@ -15,15 +15,16 @@ Pracujeme v `app.py`. Keď niečo nefunguje, prvé je **prečítať chybu v term
 3. Čo je „**stav appky**"? Uveď príklad.
 4. V hlavičke `def klik(self, kto_klikol):` — čo je `kto_klikol`? (Dnes ju konečne **využijeme**!)
 
-**Mini-cvičenie (doplň medzery):** počítadlo klikov z minula.
+**Mini-cvičenie (slovne sformuluj, čo chýba na miestach ____):** počítadlo klikov z minula.
 
 ```
 Trieda MojaApp:
     build():
-        Zapamätaj si počet klikov (na začiatku ___). Vytvor nápis „Klikov: 0" a tlačidlo,
+        Zapamätaj si počet klikov (na začiatku nastav počítadlo na ___).
+        Vytvor nápis „Klikov: 0" a tlačidlo,
         ktoré pri stlačení zavolá funkciu ___
     funkcia klik(self, instancia):
-        zvýši ___ o 1 a prepíše nápis na aktuálny počet
+        ___ sa zvýši o 1 a prepíše nápis na aktuálny počet
 ```
 
 ---
