@@ -63,7 +63,7 @@ Trieda HlasovanieApp:
 
 ---
 
-## Časť D — Rozšírenia (ak zvýši čas)
+## Úloha 3
 
 1. **Vynuluj.** Pridaj tretie tlačidlo „Vynuluj", ktoré počet(y) vráti na 0.
 2. **Nespadni pod nulu.** Uprav funkciu tak, aby počet nikdy neklesol pod 0. (Tu sa hodí **`if`**: „ak je počet väčší ako 0, až potom odpočítaj".)
