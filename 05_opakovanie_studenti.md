@@ -1,10 +1,6 @@
 # PRX · Téma 05 — Opakovanie a príklady (udalosti a stav)
 
-**Cieľ:** poriadne si **upevniť** tému 04 — appka, ktorá **reaguje** (`bind` + funkcia) a **pamätá si stav** (`self.`). Dnes zopakujeme, čo vieme, a precvičíme to na **nových príkladoch**. Žiadna nová téma — len nové príklady na prebrané učivo (+ jednoduché `if`).
-
-Pracujeme v `app.py`. Keď niečo nefunguje, prvé je **prečítať chybu v termináli**.
-
-> Spustenie: v termináli VS Code (s aktívnym `.venv`) napíš `python app.py`.
+**Cieľ:** poriadne si **upevniť** tému 04 — appka, ktorá **reaguje** (`bind` + funkcia) a **pamätá si stav** (`self.`). 
 
 ---
 
