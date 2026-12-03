@@ -4,26 +4,6 @@
 
 ---
 
-## Časť A — Rýchle opakovanie (odpovedz spamäti)
-
-1. Čo robí `tlacidlo.bind(on_press=self.klik)`? A prečo píšeme `self.klik` **bez zátvoriek**?
-2. Prečo nápis/políčko **odkladáme do appky** cez `self.`? Čo by sa stalo bez `self.`?
-3. Čo je „**stav appky**"? Uveď príklad.
-4. V hlavičke `def klik(self, instancia):` — čo je `instancia`? (Dnes ju konečne **využijeme**!)
-
-**Mini-cvičenie (doplň medzery):** počítadlo klikov z minula.
-
-```
-Trieda MojaApp:
-    build():
-        Zapamätaj si počet klikov (na začiatku ___). Vytvor nápis „Klikov: 0" a tlačidlo,
-        ktoré pri stlačení zavolá funkciu ___
-    funkcia klik(self, instancia):
-        zvýši ___ o 1 a prepíše nápis na aktuálny počet
-```
-
----
-
 ## Časť B — Príklad 1: počítadlo s **dvoma** tlačidlami (`+1` a `−1`)
 
 Minule malo počítadlo **jedno** tlačidlo. Dnes mu dáme **dve**: `+1` a `−1`. A pozor na trik — **obe tlačidlá naviažeme na tú istú funkciu** `zmen`. Funkcia sa podľa toho, **ktoré tlačidlo ju zavolalo**, rozhodne, či pripočíta alebo odpočíta.
