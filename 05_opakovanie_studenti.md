@@ -4,7 +4,7 @@
 
 ---
 
-## Časť B — Príklad 1: počítadlo s **dvoma** tlačidlami (`+1` a `−1`)
+## Úloha 1: počítadlo s **dvoma** tlačidlami (`+1` a `−1`)
 
 Minule malo počítadlo **jedno** tlačidlo. Dnes mu dáme **dve**: `+1` a `−1`. A pozor na trik — **obe tlačidlá naviažeme na tú istú funkciu** `zmen`. Funkcia sa podľa toho, **ktoré tlačidlo ju zavolalo**, rozhodne, či pripočíta alebo odpočíta.
 
@@ -29,15 +29,13 @@ Trieda PocitadloApp:
 ```
 
 Dve veci na všimnutie:
-- **Vnorený layout** — vodorovný `BoxLayout` s tlačidlami vložíme do hlavného zvislého. Presne to opakovanie layoutov z témy 03.
+- **Vnorený layout** — vodorovný `BoxLayout` s tlačidlami vložíme do hlavného zvislého.
 - **`instancia.text`** — takto funkcia zistí, **ktoré** tlačidlo ju spustilo. Jedna funkcia obslúži obe tlačidlá.
 - **To `Ak … inak …`** je **jednoduché `if`** — presne tá vec, ktorú sme začali preberať.
 
-**Otázka:** Čo by si zmenil, aby `+1` pripočítalo rovno 10?
-
 ---
 
-## Časť C — Príklad 2: **Hlasovanie** (`Áno` / `Nie`)
+## Úloha 2: **Hlasovanie** (`Áno` / `Nie`)
 
 To isté ako počítadlo, len **dva počty naraz**. Appka **„Hlasovanie"** má dve tlačidlá — **Áno** a **Nie** — a ukazuje, koľkokrát ktoré stlačili.
 
