@@ -1,104 +1,171 @@
-# PRX · Téma 05 — Opakovanie a príklady (udalosti a stav)
+# PRX · Téma 05 — Opakovanie: počítadlo a hlasovanie (udalosti a stav)
 
-**Cieľ:** poriadne si **upevniť** tému 04 — appka, ktorá **reaguje** (`bind` + funkcia) a **pamätá si stav** (`self.`). Dnes zopakujeme, čo vieme, a precvičíme to na **nových príkladoch**. Žiadna nová téma — len nové príklady na prebrané učivo (+ jednoduché `if`).
+**Cieľ:** poriadne si **upevniť** tému 04 — appka, ktorá **reaguje** (`bind` + funkcia) a **pamätá si stav** (`self.`). Žiadna nová téma — len nové príklady na prebrané učivo (+ jednoduché `if`). Appku dnes postavíme **po krokoch (etudy)**: na každom kroku pridáme kúsok a pozrieme, čo (ne)funguje a **prečo**.
 
 Pracujeme v `app.py`. Keď niečo nefunguje, prvé je **prečítať chybu v termináli**.
 
 > Spustenie: v termináli VS Code (s aktívnym `.venv`) napíš `python app.py`.
+> **Kostra = čo má appka robiť, nie hotový kód.** Hlavičky ukazujú, čo tam má byť; telo je popísané slovom. Zápis v Pythone je na tebe.
 
 ---
 
 ## Časť A — Rýchle opakovanie (odpovedz spamäti)
 
-1. Čo robí `tlacidlo.bind(on_press=self.klik)`? A prečo píšeme `self.klik` **bez zátvoriek**?
+1. Čo robí `tlacidlo.bind(on_press=self.zmen)`? A prečo píšeme `self.zmen` **bez zátvoriek**?
 2. Prečo nápis/políčko **odkladáme do appky** cez `self.`? Čo by sa stalo bez `self.`?
 3. Čo je „**stav appky**"? Uveď príklad.
-4. V hlavičke `def klik(self, instancia):` — čo je `instancia`? (Dnes ju konečne **využijeme**!)
-
-**Mini-cvičenie (doplň medzery):** počítadlo klikov z minula.
-
-```
-Trieda MojaApp:
-    build():
-        Zapamätaj si počet klikov (na začiatku ___). Vytvor nápis „Klikov: 0" a tlačidlo,
-        ktoré pri stlačení zavolá funkciu ___
-    funkcia klik(self, instancia):
-        zvýši ___ o 1 a prepíše nápis na aktuálny počet
-```
+4. V hlavičke `def zmen(self, kto_zavolal):` — čo je `kto_zavolal`? (Dnes ho **využijeme** — a to **správne**.)
 
 ---
 
-## Časť B — Príklad 1: počítadlo s **dvoma** tlačidlami (`+1` a `−1`)
+## Časť B — Počítadlo (`+` / `−`) po krokoch
 
-Minule malo počítadlo **jedno** tlačidlo. Dnes mu dáme **dve**: `+1` a `−1`. A pozor na trik — **obe tlačidlá naviažeme na tú istú funkciu** `zmen`. Funkcia sa podľa toho, **ktoré tlačidlo ju zavolalo**, rozhodne, či pripočíta alebo odpočíta.
+### Náčrt vzhľadu
 
-Tu sa konečne hodí parameter **`instancia`**: je to práve to tlačidlo, čo funkciu zavolalo. Vieme sa ho spýtať na jeho text (`instancia.text`), a tak zistiť, ktoré to bolo.
+Vľavo nápis s počtom, vpravo dve tlačidlá pod sebou.
 
-Okno poskladáme **vnorene**: hore nápis, pod ním **vodorovný riadok s dvoma tlačidlami** (vnorený `BoxLayout`).
+```
+BoxLayout (horizontal)
+┌───────────────────────┬────────────┐
+│                       │ BoxLayout  │
+│   Label               │ (vertical) │
+│   "Počet: 0"          │  ┌───────┐ │
+│                       │  │   +   │ │
+│                       │  ├───────┤ │
+│                       │  │   −   │ │
+│                       │  └───────┘ │
+└───────────────────────┴────────────┘
+```
+
+Vonkajší `BoxLayout` je **vodorovný** (nápis vedľa tlačidiel), vpravo je **zvislý** `BoxLayout` s dvoma tlačidlami pod sebou.
+
+### Etuda 1 — Vzhľad (nič ešte nereaguje)
 
 ```
 Trieda PocitadloApp:
     build():
-        Zapamätaj si počet (na začiatku 0).
-        Hlavné okno = zvislý BoxLayout:
-            - nápis „Počet: 0" (odlož si ho do appky)
-            - vnorený vodorovný BoxLayout:
-                - tlačidlo „−1"  (naviaž na funkciu zmen)
-                - tlačidlo „+1"  (naviaž na funkciu zmen)
-
-    funkcia zmen(self, instancia):
-        Ak text tlačidla, čo ma zavolalo (instancia.text), je „+1", zvýš počet o 1,
-        inak zníž počet o 1.
-        Prepíš nápis na aktuálny počet.
+        Vodorovný BoxLayout:
+          - nápis „Počet: 0"
+          - zvislý BoxLayout s tlačidlami „+" a „−"
 ```
 
-Dve veci na všimnutie:
-- **Vnorený layout** — vodorovný `BoxLayout` s tlačidlami vložíme do hlavného zvislého. Presne to opakovanie layoutov z témy 03.
-- **`instancia.text`** — takto funkcia zistí, **ktoré** tlačidlo ju spustilo. Jedna funkcia obslúži obe tlačidlá.
-- **To `Ak … inak …`** je **jednoduché `if`** — presne tá vec, ktorú sme začali preberať.
+**Otázka:** klikni na „+". Čo sa stane? (Zatiaľ nič — to hneď zmeníme.)
 
-**Otázka:** Čo by si zmenil, aby `+1` pripočítalo rovno 10?
+### Etuda 2 — Metóda `zmen` (zatiaľ ju nikto nevolá)
+
+Pridaj appke funkciu `zmen`. Zatiaľ nech len **vypíše do terminálu**, že ju niekto zavolal.
+
+```
+    funkcia zmen(self, kto_zavolal):
+        vypíše do terminálu „Niekto ma zavolal!"
+```
+
+- `kto_zavolal` je **to tlačidlo, ktoré funkciu spustilo** — zatiaľ ho nepotrebujeme, ale napísané tam byť musí.
+- Funkcia sa **ešte nespustí** — v `build` nie je naviazaná na žiadne tlačidlo.
+
+### Etuda 3 — Bind na „+" (nápis sa stále nemení)
+
+Nabinduj „+" na funkciu `zmen` (meno funkcie, **bez zátvoriek**). Klikni. V **termináli** sa niečo vypíše, ale **nápis v okne sa nemení** — prečo? Lebo vo funkcii `zmen` zatiaľ **nenastavujeme text nápisu**.
+
+### Etuda 4 — Doplň nastavenie nápisu (teraz to funguje)
+
+Nápis aj číslo si **odlož do appky**: `self.pocet_label` (nápis) a `self.pocet` (číslo, na začiatku 0).
+
+```
+    build():
+        Zapamätaj si počet (0). Vytvor nápis „Počet: 0" (odlož do appky) a tlačidlá; „+" naviaž na zmen
+
+    funkcia zmen(self, kto_zavolal):
+        zvýši počet o 1 a prepíše nápis na aktuálny počet
+```
+
+**Otázka:** prečo musí byť nápis v `self.`? (Vyrobíme ho v `build`, ale meníme v `zmen`.)
+
+### Etuda 5 — Druhé tlačidlo „−" (problém!)
+
+Nabinduj aj „−" na **tú istú** funkciu `zmen`. Vyskúšaj: pri **oboch** tlačidlách sa počet **zvyšuje**. Appka nevie, ktoré tlačidlo ju zavolalo.
+
+### Etuda 6 — Ktoré tlačidlo ma zavolalo? (objekt, nie text)
+
+Tlačidlá si odlož do appky (`self.tlacidlo_plus`, `self.tlacidlo_minus`) a vo funkcii **porovnaj objekt**, ktorý ju zavolal:
+
+```
+    funkcia zmen(self, kto_zavolal):
+        ak kto_zavolal je tlačidlo plus  → pripočítaj 1
+        inak                              → odpočítaj 1
+        prepíš nápis na aktuálny počet
+```
+
+> **Správne je porovnávať objekt**, nie text: `kto_zavolal == self.tlacidlo_plus`, **nie** `kto_zavolal.text == "+"`. Text tlačidla sa môže kedykoľvek zmeniť, objekt je istý — preto je to technicky krajšie a spoľahlivejšie.
+
+### Etuda 7 — Nepusti počítadlo pod 0
+
+Pridaj poistku: **odpočítaj len vtedy, keď je počet väčší ako 0** (jednoduché `if`). Inak nechaj 0.
+
+**Otázka:** čo sa stane bez tejto poistky, keď klikneš „−" na nule?
 
 ---
 
-## Časť C — Príklad 2: **Hlasovanie** (`Áno` / `Nie`)
+## Časť C — Hlasovanie (`Áno` / `Nie` / `Vynuluj`) — vzhľad
 
-To isté ako počítadlo, len **dva počty naraz**. Appka **„Hlasovanie"** má dve tlačidlá — **Áno** a **Nie** — a ukazuje, koľkokrát ktoré stlačili.
+To isté ako počítadlo, len **dva počty naraz**. **Dnes postavíme len vzhľad**; reakcie (počítanie hlasov) dorobíme nabudúce.
 
-Appka má:
+### Náčrt vzhľadu
 
-1. **Pamätať si dva počty** — koľko „Áno" a koľko „Nie" — každý v **`self.`** (stav appky).
-2. Mať **dve tlačidlá naviazané na tú istú funkciu** (nie dve rôzne!). Funkcia podľa toho, **ktoré tlačidlo ju zavolalo**, pripočíta k správnemu počtu.
-3. Po každom kliknutí **prepísať nápis**, napr. `Áno: 3   Nie: 1`.
-4. **Vnorené usporiadanie:** zvislý `BoxLayout`, v ňom nápis a **vnorený vodorovný `BoxLayout`** s oboma tlačidlami vedľa seba.
+```
+BoxLayout (vertical)
+┌─────────────────────────────────────────────┐
+│ Label:  "Hlasovanie za:"                     │
+├─────────────────────────────────────────────┤
+│ BoxLayout (horizontal)                       │
+│  ┌────────┐ ┌────────┐ ┌─────────────────┐   │
+│  │  Áno   │ │  Nie   │ │     Vynuluj     │   │
+│  └────────┘ └────────┘ └─────────────────┘   │
+├─────────────────────────────────────────────┤
+│ Label:  "Stav:"                              │
+├─────────────────────────────────────────────┤
+│ BoxLayout (horizontal)                       │
+│   Label "Áno: 0"        Label "Nie: 0"       │
+└─────────────────────────────────────────────┘
+```
+
+Vonkajší `BoxLayout` je **zvislý** (`orientation="vertical"`). Vnútri sú **dva vodorovné** `BoxLayout`-y: jeden s tromi tlačidlami, druhý s dvoma stavovými nápismi.
+
+### Etuda 1 — Postav vzhľad
 
 ```
 Trieda HlasovanieApp:
     build():
-        Zapamätaj si dva počty (oba 0).
-        Zvislý BoxLayout:
-            - nápis s aktuálnym stavom (odlož si ho do appky)
-            - vnorený vodorovný BoxLayout s tlačidlami „Áno" a „Nie" (obe na jednu funkciu)
-
-    funkcia hlasuj(self, instancia):
-        Podľa toho, ktoré tlačidlo ma zavolalo (instancia.text), pripočítaj 1 k správnemu počtu.
-        Prepíš nápis na aktuálny stav.
+        Zvislý BoxLayout, do ktorého pridáš:
+          1. nápis „Hlasovanie za:"
+          2. vodorovný BoxLayout s tlačidlami „Áno", „Nie", „Vynuluj"
+          3. nápis „Stav:"
+          4. vodorovný BoxLayout s dvoma nápismi „Áno: 0" a „Nie: 0"
+        (zatiaľ nič nereaguje — len vzhľad)
 ```
 
-> **Pomôcka:** ktoré tlačidlo funkciu zavolalo, zistíš z parametra `instancia` — spýtaj sa na jeho text (`instancia.text`).
+- Všímaj si **orientáciu** každého `BoxLayout`-u.
+- Nápisy „Áno: 0" a „Nie: 0" si rovno **odlož do appky** (`self.`) — nabudúce ich budeme meniť.
+
+**Otázka:** ktoré prvky sú `Label` a ktoré `Button`? Koľko `BoxLayout`-ov má appka celkovo?
+
+### Čo bude nabudúce (reakcie)
+
+- „Áno" pripočíta k Áno, „Nie" k Nie — **jedna funkcia**, rozlíšenie cez `kto_zavolal` (**objekt**, nie text).
+- „Vynuluj" vráti oba počty na 0.
+- Po každom kliku **prepísať** stavové nápisy (napr. `Áno: 3`, `Nie: 1`).
 
 ---
 
 ## Časť D — Rozšírenia (ak zvýši čas)
 
-1. **Vynuluj.** Pridaj tretie tlačidlo „Vynuluj", ktoré počet(y) vráti na 0.
-2. **Nespadni pod nulu.** Uprav funkciu tak, aby počet nikdy neklesol pod 0. (Tu sa hodí **`if`**: „ak je počet väčší ako 0, až potom odpočítaj".)
-3. **Chlapci / Dievčatá.** Sprav z „Hlasovania" počítadlo „Chlapci" a „Dievčatá", každé so **svojím** počtom (`self.chlapci`, `self.dievcata`) — ale stále **jedna** funkcia.
+1. **Krok po 10.** Uprav počítadlo tak, aby „+" pripočítalo rovno 10.
+2. **Chlapci / Dievčatá.** Sprav z hlasovania počítadlo „Chlapci" a „Dievčatá", každé so **svojím** počtom (`self.chlapci`, `self.dievcata`) — ale stále **jedna** funkcia, rozlíšená cez `kto_zavolal`.
 
 ---
 
 ### Na koniec hodiny — over si
 
-- Ako jedna funkcia obslúži **dve** rôzne tlačidlá? (Podľa čoho zistí, ktoré ju zavolalo?)
+- Ako jedna funkcia obslúži **viac** tlačidiel? Podľa čoho zistí, ktoré ju zavolalo — a prečo porovnávame **objekt**, nie text?
 - Prečo musí byť počet v `self.` a nie lokálne vo funkcii?
 - Kde v okne je **vnorený** layout a načo tam je?

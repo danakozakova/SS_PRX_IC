@@ -2,5 +2,7 @@
 02_widgety_studenti.md
 03_layouty_studenti.md
 03_layouty_uloha_studenti.md
+04_01_pocitadlo_studenti.md
+04_02_hlasovanie_studenti.md
 04_udalosti_studenti.md
 05_opakovanie_studenti.md

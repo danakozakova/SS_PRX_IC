@@ -35,13 +35,13 @@ Trieda MojaApp:
     build():
         Vytvor tlačidlo „Klikni ma" a nastav, aby sa pri stlačení zavolala funkcia klik
 
-    funkcia klik(self, instancia):
+    funkcia klik(self, kto_zavolal):
         vypíše do terminálu „Niekto ma klikol!"
 ```
 
 Dve nové veci:
 - **naviazanie (`bind`)** — povieme tlačidlu: *„keď ťa stlačia, spusti funkciu `klik`."* Pozor: píšeme **meno** funkcie, nevoláme ju (bez zátvoriek).
-- **vlastná funkcia `klik`** — patrí appke, preto má `self`. `instancia` je to tlačidlo, ktoré nás zavolalo — zatiaľ ho nepotrebujeme, ale napísané tam byť musí.
+- **vlastná funkcia `klik`** — patrí appke, preto má `self`. `kto_zavolal` je to tlačidlo, ktoré nás zavolalo — zatiaľ ho nepotrebujeme, ale napísané tam byť musí.
 
 Výsledok uvidíš **v termináli** (nie v okne). Klikaj viackrát.
 
@@ -58,7 +58,7 @@ Trieda MojaApp:
     build():
         Vytvor nápis (odlož si ho do appky — budeš ho meniť) a tlačidlo, ktoré pri stlačení zavolá funkciu klik
 
-    funkcia klik(self, instancia):
+    funkcia klik(self, kto_zavolal):
         zmení text nápisu na „Klikol si!"
 ```
 
@@ -99,7 +99,7 @@ Trieda MojaApp:
     build():
         Zapamätaj si počet klikov (na začiatku 0). Vytvor nápis „Klikov: 0" a tlačidlo, ktoré pri stlačení zavolá funkciu klik
 
-    funkcia klik(self, instancia):
+    funkcia klik(self, kto_zavolal):
         zvýši počet o 1 a prepíše nápis na aktuálny počet
 ```
 
@@ -132,7 +132,7 @@ Trieda MojaApp:
     build():
         Vytvor pole na zadanie cm (odlož si ho do appky), tlačidlo „Preveď na mm" (naviaž ho na funkciu preved) a nápis na výsledok
 
-    funkcia preved(self, instancia):
+    funkcia preved(self, kto_zavolal):
         Prečíta text z poľa. Ak je to celé číslo, ukáže v nápise „X cm = (X·10) mm"; inak ukáže „Napíš celé číslo."
 ```
 
@@ -161,7 +161,7 @@ Trieda KalkulackaApp:
     build():
         Vytvor nadpis, dve polia na čísla (odlož si ich do appky), tlačidlo „=" (naviaž ho na funkciu spocitaj) a nápis na výsledok
 
-    funkcia spocitaj(self, instancia):
+    funkcia spocitaj(self, kto_zavolal):
         Prečíta obe polia. Ak sú v oboch celé čísla, ukáže ich súčet; inak vyzve zadať dve celé čísla
 ```
 
