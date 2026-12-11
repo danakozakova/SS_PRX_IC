@@ -106,9 +106,9 @@ Pridaj poistku: **odpočítaj len vtedy, keď je počet väčší ako 0** (jedno
 
 ---
 
-## Časť C — Hlasovanie (`Áno` / `Nie` / `Vynuluj`) — vzhľad
+## Časť C — Hlasovanie (`Áno` / `Nie` / `Vynuluj`)
 
-To isté ako počítadlo, len **dva počty naraz**. **Dnes postavíme len vzhľad**; reakcie (počítanie hlasov) dorobíme nabudúce.
+To isté ako počítadlo, len **dva počty naraz**. Vzhľad už máme z minulej hodiny — **dnes dorobíme reakcie** (počítanie hlasov).
 
 ### Náčrt vzhľadu
 
@@ -149,11 +149,57 @@ Trieda HlasovanieApp:
 
 **Otázka:** ktoré prvky sú `Label` a ktoré `Button`? Koľko `BoxLayout`-ov má appka celkovo?
 
-### Čo bude nabudúce (reakcie)
+### Etuda 2 — Zapamätaj si počty (`self.ano`, `self.nie`)
 
-- „Áno" pripočíta k Áno, „Nie" k Nie — **jedna funkcia**, rozlíšenie cez `kto_zavolal` (**objekt**, nie text).
-- „Vynuluj" vráti oba počty na 0.
-- Po každom kliku **prepísať** stavové nápisy (napr. `Áno: 3`, `Nie: 1`).
+Vzhľad už máš. Teraz si v `build` **odlož do appky** dva počty: `self.ano` a `self.nie`, oba na začiatku 0. (Nápisy „Áno: 0" a „Nie: 0" už v appke máš z Etudy 1.)
+
+```
+    build():
+        Zapamätaj si počet Áno (0) a počet Nie (0).
+        (zvyšok vzhľadu ostáva ako v Etude 1)
+```
+
+### Etuda 3 — Funkcia `hlasuj` (zatiaľ ju nikto nevolá)
+
+Pridaj appke funkciu `hlasuj`. Zatiaľ nech len **vypíše do terminálu**, že niekto hlasoval.
+
+```
+    funkcia hlasuj(self, kto_zavolal):
+        vypíše do terminálu „Niekto hlasoval!"
+```
+
+- `kto_zavolal` je **to tlačidlo, ktoré funkciu spustilo** — o chvíľu ho využijeme.
+- Funkcia sa **ešte nespustí** — v `build` nie je naviazaná na žiadne tlačidlo.
+
+### Etuda 4 — Nabinduj „Áno" aj „Nie" (nápisy sa stále nemenia)
+
+Nabinduj **obe** tlačidlá na **tú istú** funkciu `hlasuj` (meno funkcie, **bez zátvoriek**). Klikni: v **termináli** sa niečo vypíše, ale **nápisy v okne sa nemenia** — prečo? Lebo `hlasuj` zatiaľ **nepočíta ani neprepisuje nápisy**. Navyše appka ešte **nevie**, ktoré tlačidlo ju zavolalo — reaguje na obe rovnako.
+
+### Etuda 5 — Ktoré tlačidlo hlasovalo? (objekt, nie text) + počítaj
+
+Tlačidlá si **odlož do appky** (`self.tlacidlo_ano`, `self.tlacidlo_nie`) a vo funkcii **porovnaj objekt**, ktorý ju zavolal. Podľa toho pripočítaj k správnemu počtu a **prepíš** oba nápisy.
+
+```
+    funkcia hlasuj(self, kto_zavolal):
+        ak kto_zavolal je tlačidlo Áno  → pripočítaj 1 k počtu Áno
+        inak                             → pripočítaj 1 k počtu Nie
+        prepíš nápis Áno na aktuálny počet Áno
+        prepíš nápis Nie na aktuálny počet Nie
+```
+
+> **Správne je porovnávať objekt**, nie text: `kto_zavolal == self.tlacidlo_ano`, **nie** `kto_zavolal.text == "Áno"`. Text tlačidla sa môže zmeniť, objekt je istý.
+
+### Etuda 6 — Tlačidlo „Vynuluj"
+
+„Vynuluj" má vrátiť **oba** počty na 0 a prepísať nápisy. To je iná úloha ako hlasovanie — daj jej **vlastnú funkciu** `vynuluj` a nabinduj naň tretie tlačidlo.
+
+```
+    funkcia vynuluj(self, kto_zavolal):
+        vynuluj počet Áno aj počet Nie
+        prepíš oba nápisy na „… : 0"
+```
+
+**Otázka:** prečo má „Vynuluj" vlastnú funkciu a nerobíme ho tiež cez `hlasuj`?
 
 ---
 
@@ -161,6 +207,80 @@ Trieda HlasovanieApp:
 
 1. **Krok po 10.** Uprav počítadlo tak, aby „+" pripočítalo rovno 10.
 2. **Chlapci / Dievčatá.** Sprav z hlasovania počítadlo „Chlapci" a „Dievčatá", každé so **svojím** počtom (`self.chlapci`, `self.dievcata`) — ale stále **jedna** funkcia, rozlíšená cez `kto_zavolal`.
+
+---
+
+## Časť E — Anketa s viacerými možnosťami (`for` cyklus) ⭐
+
+Hlasovanie malo dve tlačidlá. Čo ak chceme hlasovať za **viac možností** (napr. obľúbené jedlo)? Tlačidlá **nevypisujeme ručne** — vyrobíme ich **`for` cyklom** zo zoznamu možností. Tá istá myšlienka ako dnes (jedna funkcia obslúži viac tlačidiel), len teraz tlačidiel môže byť koľkokoľvek.
+
+### Náčrt vzhľadu
+
+```
+BoxLayout (vertical)
+┌────────────────────────────────────────────┐
+│ Label:  "Hlasuj za jedlo:"                   │
+├────────────────────────────────────────────┤
+│ BoxLayout (horizontal)                       │
+│  ┌───────┐ ┌───────────┐ ┌───────┐           │
+│  │ Pizza │ │ Cestoviny │ │ Šalát │  ← for    │
+│  └───────┘ └───────────┘ └───────┘           │
+├────────────────────────────────────────────┤
+│ Label:  "Pizza: 0   Cestoviny: 0   Šalát: 0" │
+└────────────────────────────────────────────┘
+```
+
+### Etuda 1 — Zoznam možností a počty
+
+Do appky si odlož **zoznam možností**, rovnako dlhý **zoznam počtov** (samé nuly) a prázdny zoznam na tlačidlá:
+
+```
+    build():
+        self.moznosti = zoznam ["Pizza", "Cestoviny", "Šalát"]
+        self.pocty     = zoznam núl, rovnako dlhý ako moznosti
+        self.tlacidla  = prázdny zoznam (sem budeme ukladať tlačidlá)
+```
+
+### Etuda 2 — `for` cyklus: vyrob tlačidlá
+
+Namiesto troch riadkov „vyrob tlačidlo, nabinduj, pridaj" napíšeš **jeden** `for` cyklus:
+
+```
+    build() pokračuje:
+        pre každú možnosť v self.moznosti:
+            vyrob tlačidlo s textom tej možnosti
+            nabinduj ho na funkciu hlasuj
+            pridaj tlačidlo do vodorovného riadku
+            a pridaj ho aj do self.tlacidla
+```
+
+**Otázka:** čo musíš zmeniť, keď pribudne štvrtá možnosť „Polievka"? (Iba zoznamy `self.moznosti` a `self.pocty` — o zvyšok sa postará cyklus.)
+
+### Etuda 3 — `hlasuj`: ktoré tlačidlo? (objekt → poradie)
+
+Tlačidlá už nemajú vlastné mená (`self.tlacidlo_ano`…), lebo ich je veľa. Nájdeme ho **podľa objektu** — na ktorom **mieste** v `self.tlacidla` je:
+
+```
+    funkcia hlasuj(self, kto_zavolal):
+        zisti poradie (index) tlačidla kto_zavolal v self.tlacidla
+        pripočítaj 1 k počtu na tom istom mieste v self.pocty
+        prepíš stavový nápis
+```
+
+- Opäť hľadáme podľa **objektu** (kde v zozname to tlačidlo je), nie podľa textu.
+- Nápoveda: zoznam vie povedať poradie prvku (`self.tlacidla.index(kto_zavolal)`).
+
+### Etuda 4 — Prepíš stavový nápis (druhý `for` cyklus)
+
+Stavový nápis treba poskladať zo **všetkých** možností a ich počtov — zasa `for` cyklom:
+
+```
+    prepíš nápis:
+        prejdi cez možnosti a ich počty a poskladaj text
+        napr. „Pizza: 2   Cestoviny: 0   Šalát: 1"
+```
+
+**Otázka na premyslenie:** ako by si po kliku **zvýraznil víťaza** (možnosť s najväčším počtom)? (Tu sa zíde `if` vnútri cyklu.)
 
 ---
 
