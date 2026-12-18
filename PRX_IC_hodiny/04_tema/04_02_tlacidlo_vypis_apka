@@ -1,0 +1,25 @@
+from kivy.app import App
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.label import Label
+from kivy.uix.button import Button
+
+
+class mojaApka(App):
+    def build(self):
+        plocha = BoxLayout(orientation = 'vertical')
+
+        self.pocet_klikov = 0;
+        self.popisok = Label(text = f'Zatial nic, {self.pocet_klikov} kliknutí')
+        plocha.add_widget(self.popisok)
+
+        tlacidlo = Button(text = 'Klikni ma')
+        tlacidlo.bind(on_press = self.klik)
+        plocha.add_widget(tlacidlo)
+
+        return plocha
+
+    def klik(self,kto_zavolal):
+        self.pocet_klikov += 1;
+        self.popisok.text = f'Dana, klikla si {self.pocet_klikov}-krát';
+        
+mojaApka().run()

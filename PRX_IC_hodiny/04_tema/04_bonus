@@ -1,0 +1,42 @@
+from kivy.app import App
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.label import Label
+from kivy.uix.button import Button
+from kivy.uix.textinput import TextInput
+
+
+class mojaApka(App):
+    def build(self):
+        plocha = BoxLayout(orientation="vertical")
+
+        # input a tlacidla hore
+        input = BoxLayout(orientation="horizontal")
+        self.input1 = TextInput(hint_text = 'Zadaj číslo:', multiline = False)
+        input.add_widget(self.input1)
+
+        tlacidlo_plus = Button(text = '+', 
+                               size_hint = (None, None), 
+                               size = (50,50), 
+                               pos_hint = {'center_y':0.5})
+        tlacidlo_plus.bind(on_press = self.klik)
+        input.add_widget(tlacidlo_plus)
+             
+        self.input2 = TextInput(hint_text = 'Zadaj číslo:', multiline = False)
+        input.add_widget(self.input2)
+        plocha.add_widget(input)
+
+        self.label_vysledok = Label(text="výsledok")
+        plocha.add_widget(self.label_vysledok)
+
+        return plocha
+
+    def klik(self,kto_zavolal):
+        text1 = self.input1.text
+        text2 = self.input2.text
+        if (text1.isdigit()) and (text2.isdigit()): 
+            cislo1 = int(text1)        
+            cislo2 = int(text2)
+            self.label_vysledok.text = str(cislo1 + cislo2)
+        else: self.label_vysledok.text = "nedá sa spočítať"
+
+mojaApka().run()

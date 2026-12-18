@@ -1,0 +1,37 @@
+from kivy.app import App
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.label import Label
+from kivy.uix.button import Button
+from kivy.uix.textinput import TextInput
+
+
+class mojaApka(App):
+    def build(self):
+        plocha = BoxLayout(orientation = 'vertical')
+
+        # input a output
+        cast_in_out = BoxLayout()
+        self.input = TextInput(hint_text = 'Zadaj cm:', multiline = False)
+        self.output = Label(text = '')
+        cast_in_out.add_widget(self.input)
+        cast_in_out.add_widget(self.output)
+        plocha.add_widget(cast_in_out)
+
+        # tlacidlo na prepocet
+        button_prepocitaj = Button(text="Prepočítaj na mm:")
+        button_prepocitaj.bind(on_press = self.klik)
+
+        plocha.add_widget(button_prepocitaj)
+        return plocha
+
+    def klik(self,kto_zavolal):
+        text = self.input.text
+        if text.isdigit(): 
+            cm = int(text)
+            mm = cm * 10
+            self.output.text = f'Prevedené na mm: {mm}'            
+        else: 
+            self.output.text = 'Daj mi číslo'
+
+
+mojaApka().run()
